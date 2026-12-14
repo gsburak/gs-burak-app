@@ -1,3 +1,4 @@
+import gzip
 import json
 import os
 import shutil
@@ -70,6 +71,7 @@ def supabase_request(method, path, payload=None, prefer=None):
         "apikey": SUPABASE_KEY,
         "Content-Type": "application/json",
         "Accept": "application/json",
+        "Accept-Encoding": "gzip",
     }
     data = None
     if payload is not None:
@@ -78,13 +80,16 @@ def supabase_request(method, path, payload=None, prefer=None):
     request = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
-            body = response.read().decode("utf-8")
+            body = response.read()
+            if response.headers.get('Content-Encoding', '').lower() == 'gzip':
+                body = gzip.decompress(body)
+            body = body.decode("utf-8")
             return json.loads(body) if body else None
     except urllib.error.HTTPError as error:
         raise CloudConnectionError('HTTP_' + str(error.code)) from None
     except (urllib.error.URLError, TimeoutError):
         raise CloudConnectionError('RED_O_TIEMPO_DE_ESPERA') from None
-    except ValueError:
+    except (ValueError, gzip.BadGzipFile, EOFError):
         raise CloudConnectionError('RESPUESTA_INVALIDA') from None
 
 
