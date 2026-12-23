@@ -411,6 +411,27 @@
     }
 
     @media print {
+      .cost-table th:nth-child(1), .cost-table th:nth-child(4) {
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal;
+        padding-left: 2px;
+        padding-right: 2px;
+        font-size: 9px;
+      }
+
+      .economic-proposal { break-inside: avoid; page-break-inside: avoid; }
+      .cost-table, .cost-table tbody, .cost-table tr { break-inside: avoid; page-break-inside: avoid; }
+      .cost-table { table-layout: fixed; width: 100%; }
+      .cost-table th, .cost-table td { overflow-wrap: break-word; }
+      .cost-table th:nth-child(1) { width: 5% !important; }
+      .cost-table th:nth-child(2) { width: 20% !important; }
+      .cost-table th:nth-child(3) { width: 28% !important; }
+      .cost-table th:nth-child(4) { width: 9% !important; }
+      .cost-table th:nth-child(5),
+      .cost-table th:nth-child(6),
+      .cost-table th:nth-child(7) { width: 9% !important; }
+      .cost-table th:nth-child(8) { width: 11% !important; }
       body { background: #fff; }
       .panel { display: none; }
       .app {
@@ -441,7 +462,7 @@
         orphans: 2;
         widows: 2;
       }
-      table, tr {
+      tr {
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -641,18 +662,18 @@
         <div class="section-title">PROPUESTA TECNICA</div>
         <div class="letter" id="tecnicaOut"></div>
 
-        <div class="section-title">PROPUESTA ECONOMICA</div>
-        <table class="cost-table">
+        <div class="economic-proposal"><div class="section-title">PROPUESTA ECONOMICA</div>
+        <table class="cost-table" style="table-layout:fixed;width:100%">
           <thead>
             <tr>
-              <th style="width: 34px;">No.</th>
-              <th style="width: 26%;">Concepto</th>
-              <th>Descripci&#243;n del servicio</th>
-              <th style="width: 64px;">Cantidad</th>
-              <th style="width: 82px;">Importe</th>
-              <th style="width: 82px;">SUB TOTAL</th>
-              <th style="width: 72px;">IVA</th>
-              <th style="width: 82px;">Total</th>
+              <th style="width:5%;">No.</th>
+              <th style="width:20%;">Concepto</th>
+              <th style="width:28%;">Descripci&#243;n del servicio</th>
+              <th style="width:9%;">Cantidad</th>
+              <th style="width:9%;">Importe</th>
+              <th style="width:9%;">SUB TOTAL</th>
+              <th style="width:9%;">IVA</th>
+              <th style="width:11%;">Total</th>
             </tr>
           </thead>
           <tbody id="costRows"></tbody>
@@ -662,7 +683,7 @@
               <td class="num" id="grandTotal">$0.00</td>
             </tr>
           </tfoot>
-        </table>
+        </table></div>
         <div class="amount-words" id="amountWords"></div>
         <div class="note hide-empty" id="ivaNote"></div>
 
